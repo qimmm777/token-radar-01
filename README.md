@@ -1,5 +1,9 @@
 # Token Radar
 
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/qimmm777/token-radar-01/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/qimmm777/token-radar-01/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
 A token launch radar: it reads a sealed snapshot of every protocol DefiLlama
 tracks, works out which ones still record no token and are not a wrapped or
 staked product of one that trades, and ranks them by what their launch would
@@ -12,7 +16,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <snapshot.json>
 ```
 
 `main.ts` (Node 22, standard library only) writes `out/board.json` (the ranked
-board), `out/data.js` (the dashboard's dataset), copies `dashboard/` and
+board), `out/data.js` (the dashboard’s dataset), copies `dashboard/` and
 `screenshots/` into `out/`, and writes `out/dossier.json`.
 
 ## The model (radar-2)
@@ -21,7 +25,7 @@ board), `out/data.js` (the dashboard's dataset), copies `dashboard/` and
 implied = round(tvl_usd x category multiple x growth x maturity x breadth)
 ```
 
-- **Category multiple**: the median market-cap-to-TVL ratio of the snapshot's
+- **Category multiple**: the median market-cap-to-TVL ratio of the snapshot’s
   trading protocols in that category (three comparables at least, else the
   global median), clamped to [0.10, 0.80]. The multiples are learned from the
   snapshot at run time, never written in by hand.
@@ -47,3 +51,7 @@ bridged products are set aside with the reason.
 
 Implied values are model estimates, not prices. A protocol that records no
 token may still have one its record does not carry.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=3cx2txww&utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
